@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* ===== Backlog風 Dark Theme variables ===== */
+:root {
+  /* light（必要なら） */
+  --background: #ffffff;
+  --foreground: #111827;
+
+  /* app palette */
+  --panel: #f5f6f8;
+  --card: #ffffff;
+  --border: #e5e7eb;
+
+  --muted: #6b7280;
+  --muted-2: #9ca3af;
+
+  --primary: #2563eb;
+  --primary-bg: #eff6ff;
+
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+
+/* Tailwind側が参照している変数は維持 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ===== Dark mode（ここを“黒背景で見える”に） ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1115; /* 全体背景 */
+    --foreground: #e5e7eb; /* メイン文字 */
+
+    --panel: #171a21; /* 列/パネル背景 */
+    --card: #1e222b; /* カード背景 */
+    --border: #2a2f3a; /* 枠線 */
+
+    --muted: #9ca3af; /* サブ文字 */
+    --muted-2: #6b7280;
+
+    --primary: #3b82f6; /* アクセント */
+    --primary-bg: rgba(59, 130, 246, 0.14);
+
+    --success: #22c55e;
+    --danger: #ef4444;
+  }
+}
+
+/* ===== Global base ===== */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* リンクが黒背景でも見えるように */
+a {
+  color: var(--foreground);
+}
+a:hover {
+  opacity: 0.9;
+}
+
+/* フォーム類を黒背景に馴染ませる（最低限） */
+input,
+select,
+textarea,
+button {
+  color: inherit;
+  font: inherit;
+}
+
+input,
+select,
+textarea {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+button {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* テーブルがあれば見やすく */
+table {
+  color: var(--foreground);
+}
